@@ -1,0 +1,9 @@
+[Unit]
+Description=THENASHARA Home WiFi disconnect worker
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=www-data
+ExecStart=/usr/bin/env php /var/www/nuxbill/homewifi/bin/disconnect_worker.php --mode=mock
+Nice=10

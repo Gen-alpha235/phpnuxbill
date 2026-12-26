@@ -226,6 +226,13 @@ try {
             break;
         case 'accounting':
             $username = _req('username');
+            // THENASHARA Home WiFi: let the home engine start/stop the bought
+            // clock on the real Start/Stop accounting events.
+            run_hook('radius_accounting', [
+                'username' => $username,
+                'status' => _post('acctStatusType'),
+                'mac' => _post('macAddr'),
+            ]);
             if (empty($username)) {
                 show_radius_result([
                     "control:Auth-Type" => "Reject",

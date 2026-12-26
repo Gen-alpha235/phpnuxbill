@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the THENASHARA disconnect worker every 60 seconds
+
+[Timer]
+OnBootSec=90
+OnUnitActiveSec=60
+AccuracySec=5
+Unit=homewifi-worker.service
+
+[Install]
+WantedBy=timers.target

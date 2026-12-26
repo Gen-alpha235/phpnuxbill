@@ -60,3 +60,7 @@ docs/**
 system/uploads/invoices/**
 !system/uploads/invoices/
 !system/uploads/invoices/index.html
+
+# THENASHARA Home WiFi — keep the home module's extension points in the fork
+!system/plugin/homewifi.php
+!system/paymentgateway/malipopay.php

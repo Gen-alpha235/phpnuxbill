@@ -1,0 +1,9 @@
+[Unit]
+Description=THENASHARA Home WiFi 60s sweeper (PHPNuxBill cron + home hook)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=www-data
+ExecStart=/usr/bin/env php /var/www/nuxbill/system/cron.php
+Nice=10
