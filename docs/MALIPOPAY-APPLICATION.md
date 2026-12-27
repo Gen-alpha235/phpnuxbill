@@ -10,14 +10,14 @@ details; everything technical is final and matches the code in this repo.
 | Trading name | THENASHARA WiFi (`THENASHARA`, never `NASHARA`) |
 | Product | Home WiFi time resale: neighbours buy hour packs from one household router |
 | Location | Tanzania (home site), single router, single portal |
-| Settlement account | `0152989255000` |
-| Mobile money / fallback number | `0746418232` (`255746418232`) |
+| Settlement account | `<SETTLEMENT_ACCOUNT>` |
+| Mobile money / fallback number | `<MOBILE_FALLBACK>` (`<MOBILE_FALLBACK_E164>`) |
 | Payee name | Prince Paul Yombo |
 | Legal entity | `{{COMPANY_OR_SOLE_PROPRIETOR_NAME}}` |
 | BRELA registration no. | `{{BRELA_NO}}` |
 | TIN | `{{TIN}}` |
 | NIDA / ID | `{{ID_NO}}` |
-| Contact e-mail / phone | `{{EMAIL}}` / `0746418232` |
+| Contact e-mail / phone | `{{EMAIL}}` / `<MOBILE_FALLBACK>` |
 | Website / portal | `{{PORTAL_URL}}` |
 
 ## 2. What we sell (final prices, TZS)
@@ -68,16 +68,16 @@ the numbers to put on the application form.
 - Service is best-effort on one household router; no SLA, no static IP.
 - Customer data kept: phone number, MAC, purchase and session timestamps only.
   No ID documents, no card data.
-- Complaints channel: `0746418232` (WhatsApp/voice), response within 24 h.
+- Complaints channel: `<MOBILE_FALLBACK>` (WhatsApp/voice), response within 24 h.
 
 ## 6. Documents to attach
 
 1. BRELA business licence / certificate of registration.
 2. TIN certificate.
 3. NIDA ID of the account holder (both sides).
-4. Bank statement or bank letter confirming account `0152989255000` in the
+4. Bank statement or bank letter confirming account `<SETTLEMENT_ACCOUNT>` in the
    payee's name.
-5. Mobile money statement for `0746418232` (last 3 months) if the mobile
+5. Mobile money statement for `<MOBILE_FALLBACK>` (last 3 months) if the mobile
    number is used as a collection line.
 6. Portal screenshots (attached separately: portal SW/EN, admin console).
 7. This document as the technical description.
@@ -87,7 +87,7 @@ the numbers to put on the application form.
 1. Merchant credentials received → set `malipopay_api_key`, `malipopay_secret`,
    `malipopay_shortcode` in Payment Gateway settings.
 2. Keep `hw_mode=sandbox`, run one **live** collect for 700 TZS to your own
-   phone, confirm the money lands in `0152989255000`.
+   phone, confirm the money lands in `<SETTLEMENT_ACCOUNT>`.
 3. Verify the webhook reached `?_route=callback/malipopay` with `result=paid`
    in the admin ledger, then flip `hw_mode=live`.
 4. Only then change the router from the test profile to the production

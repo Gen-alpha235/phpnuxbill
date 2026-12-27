@@ -153,8 +153,8 @@ flagged `late`), non-success status rejected.
 
 | Purpose | Value |
 |---|---|
-| Settlement account (registered collection) | `0152989255000` |
-| Mobile number (fallback cash-in / payer line) | `0746418232` → `255746418232` |
+| Settlement account (registered collection) | `<SETTLEMENT_ACCOUNT>` |
+| Mobile number (fallback cash-in / payer line) | `<MOBILE_FALLBACK>` → `<MOBILE_FALLBACK_E164>` |
 | Payee name | Prince Paul Yombo |
 
 Config keys: `hw_settlement_account`, `hw_collection_msisdn`, `hw_payee_name`
@@ -209,7 +209,7 @@ empty states.
 - provisioning bridge: called exactly once per paid order with the bound MAC and
   the 3h grant, never on a replayed callback; a throwing provisioner still leaves
   the order `paid` and logs `native_provision_failed` with the reason.
-- phone `0746418232` accepted end-to-end through the order path.
+- phone `<MOBILE_FALLBACK>` accepted end-to-end through the order path.
 
 Bridge harness (`homewifi/tests/bridge_harness.php`) runs the **real plugin file**
 against the stock table names recreated in SQLite, with a minimal Idiorm
@@ -260,8 +260,8 @@ stand-in (`for_table/where/whereRaw/find_one/create/save`):
 
 1. Malipopay merchant account / Selcom — merchant id, API key, secret, shortcode
    (application takes days to 2 weeks). Until then `hw_mode = sandbox`.
-   Money destination is settled: settlement `0152989255000`, mobile
-   `0746418232` — those are the numbers to put on the application.
+   Money destination is settled: settlement `<SETTLEMENT_ACCOUNT>`, mobile
+   `<MOBILE_FALLBACK>` — those are the numbers to put on the application.
 2. Router model confirmation (hAP ax² / ac²) and the hotspot profile names —
    the only blocker left for an end-to-end device test.
 3. `tbl_plans.id_bw` must point at a real bandwidth row (default `1`).
@@ -298,7 +298,7 @@ router, so treat it as a reviewed draft, not a proven one.
 1. Merchant credentials in hand → fill `malipopay_api_key`, `malipopay_secret`,
    `malipopay_shortcode`; keep `hw_mode=sandbox`.
 2. One **live** 700 TZS collect to your own phone; confirm it lands in
-   `0152989255000`.
+   `<SETTLEMENT_ACCOUNT>`.
 3. Confirm the webhook hit `?_route=callback/malipopay` and the admin ledger
    shows `paid`; then set `hw_mode=live`.
 4. Apply `deploy/mikrotik-hotspot.rsc` with real placeholders; buy one 1-hour
