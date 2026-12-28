@@ -23,8 +23,8 @@ if (!function_exists('hw_config')) {
             'shortcode' => getenv('MALIPOPAY_SHORTCODE') ?: '',
             'base_url' => getenv('MALIPOPAY_BASE_URL') ?: 'https://api.malipopay.com',
             'currency' => 'TZS',
-            'settlement_account' => getenv('HW_SETTLEMENT_ACCOUNT') ?: '0152989255000',
-            'collection_msisdn' => getenv('HW_COLLECTION_MSISDN') ?: '255746418232',
+            'settlement_account' => getenv('HW_SETTLEMENT_ACCOUNT') ?: '',
+            'collection_msisdn' => getenv('HW_COLLECTION_MSISDN') ?: '',
             'payee_name' => 'Prince Paul Yombo',
         ];
     }

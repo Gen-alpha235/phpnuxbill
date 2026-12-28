@@ -248,12 +248,12 @@ Clock::set(1766900000);
 $engine = homewifi_engine();
 
 echo "\n== A. Payment creates the stock voucher-as-MAC ==\n";
-$o = $engine->createOrder(['plan_sku' => 'h7-3h', 'phone' => '0746418232',
+$o = $engine->createOrder(['plan_sku' => 'h7-3h', 'phone' => '0700000000',
     'mac' => 'AB:CD:EF:12:34:56', 'devices' => 1]);
 ok($o['ok'], 'order created', (string)$o['error']);
 $payload = ['event' => 'payment.success', 'data' => [
     'order_ref' => $o['ref'], 'provider_txn_id' => 'MP-TXN-B1', 'amount' => 1650,
-    'currency' => 'TZS', 'msisdn' => '255746418232', 'status' => 'success']];
+    'currency' => 'TZS', 'msisdn' => '255700000000', 'status' => 'success']];
 $raw = json_encode($payload, JSON_UNESCAPED_SLASHES);
 $res = $engine->handleWebhook($raw, [Malipopay::SIG_HEADER => $engine->malipopay()->sign($raw)]);
 eq(200, $res['code'], 'webhook accepted');
@@ -330,7 +330,7 @@ eq(600, (int)$s2['connected_seconds'], '10 minutes charged before Stop');
 eq(3000, $engine->remaining((int)$s2['id']), '50 min left after Stop');
 
 echo "\n== F. Re-buy on the same MAC reuses the voucher ==\n";
-$o3 = $engine->createOrder(['plan_sku' => 'h7-8h', 'phone' => '0746418232',
+$o3 = $engine->createOrder(['plan_sku' => 'h7-8h', 'phone' => '0700000000',
     'mac' => 'AB:CD:EF:12:34:56', 'devices' => 1]);
 $raw3 = json_encode(['event' => 'payment.success', 'data' => [
     'order_ref' => $o3['ref'], 'provider_txn_id' => 'MP-TXN-B3', 'amount' => 3200,

@@ -333,9 +333,9 @@ $e2->setProvisioner(function ($order, $session) use (&$prov) {
     $prov[] = [$order['ref'], (int)$session['granted_seconds'], $order['mac']];
 });
 Clock::set($T0 + 3000000);
-$oP = $e2->createOrder(['plan_sku' => 'h7-3h', 'phone' => '0746418232',
+$oP = $e2->createOrder(['plan_sku' => 'h7-3h', 'phone' => '0700000000',
     'mac' => 'AB:CD:EF:12:34:56', 'devices' => 1]);
-eq(1650, $oP['price'], 'h7-3h = 1650 (operator mobile 0746418232 accepted)');
+eq(1650, $oP['price'], 'h7-3h = 1650 (operator mobile 0700000000 accepted)');
 $rr = $e2->handleWebhook(...callback($e2->malipopay(), $oP['ref'], 'MP-TXN-9001', 1650));
 eq(200, $rr['code'], 'paid');
 eq(1, count($prov), 'provisioner called exactly once');
@@ -350,7 +350,7 @@ ok($ev !== null, 'provisioning event logged');
 $e2->setProvisioner(function () {
     throw new RuntimeException('nuxbill ORM unavailable');
 });
-$oQ = $e2->createOrder(['plan_sku' => 'u1h', 'phone' => '0746418232',
+$oQ = $e2->createOrder(['plan_sku' => 'u1h', 'phone' => '0700000000',
     'mac' => 'AA:11:22:33:44:55', 'devices' => 1]);
 $rq = $e2->handleWebhook(...callback($e2->malipopay(), $oQ['ref'], 'MP-TXN-9002', 700));
 eq(200, $rq['code'], 'paid customer is never lost when provisioning fails');

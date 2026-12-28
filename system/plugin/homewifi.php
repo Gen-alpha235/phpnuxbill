@@ -34,11 +34,11 @@ function homewifi_cfg(): array
         'shortcode' => $config['malipopay_shortcode'] ?? (getenv('MALIPOPAY_SHORTCODE') ?: ''),
         'base_url' => $config['malipopay_base_url'] ?? (getenv('MALIPOPAY_BASE_URL') ?: 'https://api.malipopay.com'),
         'currency' => 'TZS',
-        // Operator-approved money destination (2026-12-27).
-        // Visa/settlement account is the registered collection account;
-        // the mobile number is the fallback payer/cash-in number.
-        'settlement_account' => $config['hw_settlement_account'] ?? (getenv('HW_SETTLEMENT_ACCOUNT') ?: '0152989255000'),
-        'collection_msisdn' => $config['hw_collection_msisdn'] ?? (getenv('HW_COLLECTION_MSISDN') ?: '255746418232'),
+        // Operator-approved money destination (2026-12-27): a CRDB Bank
+        // account for settlement plus a mobile wallet for cash-in. Both are
+        // deployment values from tbl_appconfig / env, never literals in git.
+        'settlement_account' => $config['hw_settlement_account'] ?? (getenv('HW_SETTLEMENT_ACCOUNT') ?: ''),
+        'collection_msisdn' => $config['hw_collection_msisdn'] ?? (getenv('HW_COLLECTION_MSISDN') ?: ''),
         'payee_name' => $config['hw_payee_name'] ?? 'Prince Paul Yombo',
     ];
 }
