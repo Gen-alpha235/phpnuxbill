@@ -153,7 +153,7 @@ flagged `late`), non-success status rejected.
 
 | Purpose | Value |
 |---|---|
-| Settlement account (registered collection) | `<SETTLEMENT_ACCOUNT>` |
+| Settlement account (registered collection) | CRDB Bank, `<SETTLEMENT_ACCOUNT>` |
 | Mobile number (fallback cash-in / payer line) | `<MOBILE_FALLBACK>` → `<MOBILE_FALLBACK_E164>` |
 | Payee name | Prince Paul Yombo |
 
@@ -260,7 +260,7 @@ stand-in (`for_table/where/whereRaw/find_one/create/save`):
 
 1. Malipopay merchant account / Selcom — merchant id, API key, secret, shortcode
    (application takes days to 2 weeks). Until then `hw_mode = sandbox`.
-   Money destination is settled: settlement `<SETTLEMENT_ACCOUNT>`, mobile
+   Money destination is settled: CRDB Bank account `<SETTLEMENT_ACCOUNT>`, mobile
    `<MOBILE_FALLBACK>` — those are the numbers to put on the application.
 2. Router model confirmation (hAP ax² / ac²) and the hotspot profile names —
    the only blocker left for an end-to-end device test.
